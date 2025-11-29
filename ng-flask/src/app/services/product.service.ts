@@ -9,7 +9,7 @@ import { PaginatedResponse } from "../models/paginated-response.model";
 })
 
 export class ProductService {
-  private apiUrl = 'http://localhost:8080/api/products'; // Adjust based on your Spring Boot server URL
+  private apiUrl = 'http://localhost:8080/products';
 
   constructor(private http: HttpClient) { }
 
@@ -54,5 +54,12 @@ export class ProductService {
   // DELETE product
   deleteProduct(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  // Import products from file
+  importProducts(file: File): Observable<Product[]> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<Product[]>(`${this.apiUrl}/import`, formData);
   }
 }

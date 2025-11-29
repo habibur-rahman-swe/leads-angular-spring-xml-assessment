@@ -2,17 +2,22 @@ import { Component, OnInit } from '@angular/core';
 import { PaginatedResponse } from '../models/paginated-response.model';
 import { Product } from '../models/product.model';
 import { ProductService } from '../services/product.service';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-product-list',
-  imports: [],
+  imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './product-list.component.html',
-  styleUrl: './product-list.component.css'
+  styleUrl: './product-list.component.css',
+  providers: [ProductService]
 })
 export class ProductListComponent implements OnInit {
   products: Product[] = [];
   categories: string[] = [];
   selectedCategory: string = '';
+  selectedFile: File | null = null;
   
   // Pagination properties
   currentPage: number = 0;
@@ -23,7 +28,7 @@ export class ProductListComponent implements OnInit {
   loading: boolean = false;
   error: string = '';
 
-  constructor(private productService: ProductService) { }
+  constructor(private productService: ProductService, private router: Router) { }
 
   ngOnInit(): void {
     this.loadProducts();
@@ -87,6 +92,16 @@ export class ProductListComponent implements OnInit {
       });
   }
 
+  deleteProduct(id: any) {
+    this.productService.deleteProduct(id).subscribe(() => {
+      this.loadProducts(); // Refresh the product list
+    });
+  }
+
+  editProduct(id: any) {
+    this.router.navigate(['./products/edit/', id]);
+  }
+
   onCategoryChange(category: string): void {
     this.selectedCategory = category;
     this.currentPage = 0; // Reset to first page when category changes
@@ -102,6 +117,30 @@ export class ProductListComponent implements OnInit {
     this.pageSize = size;
     this.currentPage = 0; // Reset to first page when page size changes
     this.loadProducts();
+  }
+
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+    }
+  }
+
+  importProducts() {
+    if (this.selectedFile) {
+      this.productService.importProducts(this.selectedFile).subscribe(
+        (data: Product[]) => {
+          alert('Products imported successfully!');
+          this.loadProducts(); // Refresh the product list
+        },
+        (error) => {
+          console.error('Error importing products:', error);
+          alert('Failed to import products. Please check the file format.');
+        }
+      );
+    } else {
+      alert('Please select a file to import.');
+    }
   }
 
   // Utility method to generate page numbers for pagination

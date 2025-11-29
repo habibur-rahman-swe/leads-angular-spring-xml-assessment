@@ -1,0 +1,49 @@
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title mb-4">Add New Product</h2>
+      <form [formGroup]="productForm" (ngSubmit)="createProduct()">
+        <div class="mb-3">
+          <label for="title" class="form-label">Product Title</label>
+          <input type="text" id="title" formControlName="title" class="form-control" placeholder="Enter product title">
+        </div>
+        <div class="mb-3">
+          <label for="price" class="form-label">Price</label>
+          <input type="number" id="price" formControlName="price" class="form-control" placeholder="Enter price" step="0.01" min="0">
+        </div>
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" formControlName="description" class="form-control" placeholder="Enter product description" rows="4"></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="category" class="form-label">Category</label>
+          <input type="text" id="category" formControlName="category" class="form-control" placeholder="Enter product category">
+        </div>
+        <div class="mb-3">
+          <label for="image" class="form-label">Image URL</label>
+          <input type="url" id="image" formControlName="image" class="form-control" placeholder="Enter image URL">
+        </div>
+        
+        <!-- Rating Section -->
+        <div class="mb-3">
+          <label class="form-label">Rating</label>
+          <div formGroupName="rating" class="row">
+            <div class="col-md-6">
+              <label for="rate" class="form-label">Rate (0-5)</label>
+              <input type="number" id="rate" formControlName="rate" class="form-control" placeholder="Rating" min="0" max="5" step="0.1">
+            </div>
+            <div class="col-md-6">
+              <label for="count" class="form-label">Review Count</label>
+              <input type="number" id="count" formControlName="count" class="form-control" placeholder="Number of reviews" min="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary">Create Product</button>
+          <a routerLink="/products" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
